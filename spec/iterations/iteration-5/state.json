@@ -1,0 +1,1914 @@
+{
+  "iteration": 5,
+  "goal": "P0 gesture-to-shape flow recovery",
+  "status": "partial",
+  "current_phase": 4,
+  "tracking_scope": {
+    "stories_in_iteration_backlog_status": 82,
+    "stories_with_iteration_story_specs": 82,
+    "notes": "Expanded by user request to include all open backlog stories."
+  },
+  "stories": {
+    "STORY-C01": {
+      "title": "Add undo/redo with keyboard shortcuts",
+      "phase": 0,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-06"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-C01-undo-redo",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-C01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/21",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-C02": {
+      "title": "Add snap-to-grid and snap-to-shapes behavior",
+      "phase": 0,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-06"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-C02-snap-guides",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-C02",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/22",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-C03": {
+      "title": "Add clipboard operations (copy/cut/paste/duplicate)",
+      "phase": 0,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-07"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-C03-clipboard-ops",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-C03",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/23",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-C04": {
+      "title": "Add minimap and fit-to-content navigation",
+      "phase": 0,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-02"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-C04-minimap-fit",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-C04",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/24",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-C05": {
+      "title": "Add marquee (drag-box) selection and keyboard navigation",
+      "phase": 0,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-06"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-C05-marquee-nav",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-C05",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/25",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-C06": {
+      "title": "Add document properties (title, background, canvas size hint)",
+      "phase": 0,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 2,
+      "dependencies": [
+        "STORY-08"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-C06-doc-properties",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-C06",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/26",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-CN01": {
+      "title": "Render connection ports on shapes and hover-activate them",
+      "phase": 0,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-06"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-CN01-ports-hover",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-CN01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/27",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-DM03": {
+      "title": "Add schema migration runner for document versions",
+      "phase": 0,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-08"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-DM03-schema-migrations",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-DM03",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/28",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-EMB01": {
+      "title": "Add comprehensive CSS custom property theming and dark mode",
+      "phase": 0,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-12"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-EMB01-theme-dark-mode",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-EMB01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/29",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-EMB02": {
+      "title": "Add iFrame postMessage embedding protocol",
+      "phase": 0,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-12"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-EMB02-postmessage-protocol",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-EMB02",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/30",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-EMB03": {
+      "title": "Add headless/Node.js server-side rendering and export",
+      "phase": 0,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-11"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-EMB03-headless-export",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-EMB03",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/31",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-FIX03": {
+      "title": "Add ellipse, diamond, and text-block shape types",
+      "phase": 0,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-03"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-FIX03-shape-types",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-FIX03",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/32",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-G01": {
+      "title": "Expand recognized shape vocabulary (ellipse, diamond, text, triangle)",
+      "phase": 0,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-03"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-G01-recognition-vocabulary",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-G01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/33",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-GM03": {
+      "title": "Add element lock/unlock per shape, group, and layer",
+      "phase": 0,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-06"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-GM03-lock-unlock",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-GM03",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/34",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-HC01": {
+      "title": "Add container shapes with child ownership and auto-size",
+      "phase": 0,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-07"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-HC01-containers",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/35",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-IE01": {
+      "title": "Add Mermaid sequence diagram import",
+      "phase": 0,
+      "agent": "solution-architect",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-10"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-IE01-mermaid-sequence",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/36",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-IE02": {
+      "title": "Add PDF export",
+      "phase": 0,
+      "agent": "solution-architect",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-11"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-IE02-pdf-export",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/37",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-IE03": {
+      "title": "Improve draw.io import fidelity (layers, groups, compressed XML)",
+      "phase": 0,
+      "agent": "solution-architect",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-10"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-IE03-drawio-fidelity",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/38",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-LY01": {
+      "title": "Implement layer panel (create, rename, reorder, toggle visibility/lock)",
+      "phase": 0,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-07"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-LY01-layer-panel",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/39",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-QA01": {
+      "title": "Establish a performance benchmark at 5k elements",
+      "phase": 0,
+      "agent": "qa-engineer",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-02"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-QA01-benchmark",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/40",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-QA05": {
+      "title": "Implement license audit in CI (NFR-LIC-1)",
+      "phase": 0,
+      "agent": "devops-engineer",
+      "project": "gesture-diagram",
+      "points": 2,
+      "dependencies": [],
+      "status": "done",
+      "branch": "feature/STORY-QA05-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/41",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-TX01": {
+      "title": "Add inline text editing inside shapes (click-to-type)",
+      "phase": 0,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-06"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-TX01-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/42",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-A11Y03": {
+      "title": "Add onboarding/gesture cheat-sheet overlay",
+      "phase": 1,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 2,
+      "dependencies": [
+        "STORY-G01"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-A11Y03-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/43",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-CN02": {
+      "title": "Implement drag-to-connect between shapes with route rendering",
+      "phase": 1,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-CN01"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-CN02-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/44",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-DM01": {
+      "title": "Introduce operations-based mutation model (all edits as serializable ops)",
+      "phase": 1,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 8,
+      "dependencies": [
+        "STORY-08",
+        "STORY-C01"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-DM01-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/45",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-FIX02": {
+      "title": "Fix gesture recognition to always place a shape (lower thresholds)",
+      "phase": 1,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-FIX03"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-FIX02-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/46",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-FIX04": {
+      "title": "Redesign context palette as a shape customizer (type, color, style)",
+      "phase": 1,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-FIX03"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-FIX04-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/47",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-G02": {
+      "title": "Add stroke ghost preview during drawing",
+      "phase": 1,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-G01"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-G02-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/48",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-G03": {
+      "title": "Implement context-aware gesture routing (create vs move vs connector)",
+      "phase": 1,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-G01",
+        "STORY-CN01"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-G03-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/49",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-G05": {
+      "title": "Build gesture accuracy test corpus and harness",
+      "phase": 1,
+      "agent": "qa-engineer",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-G01"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-G05-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/50",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-GM01": {
+      "title": "Implement hover-zone gizmo system (resize / rotate / connect zones)",
+      "phase": 1,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-CN01"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-GM01-hover-zones",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/51",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-GM05": {
+      "title": "Add multi-selection manipulation tools (align, distribute, match size)",
+      "phase": 1,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-C05"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-GM05-multiselect-tools",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/52",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-GM06": {
+      "title": "Add format painter (copy style to other shapes)",
+      "phase": 1,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 2,
+      "dependencies": [
+        "STORY-TX01"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-GM06-format-painter",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/53",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-HC02": {
+      "title": "Add drag-to-reparent (drag into/out of containers)",
+      "phase": 1,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-HC01"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-HC02-drag-reparent",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/54",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-HC03": {
+      "title": "Add container auto-layout (row/column/grid)",
+      "phase": 1,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-HC01"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-HC03-container-layout",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/55",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-HC04": {
+      "title": "Add collapse/expand for containers",
+      "phase": 1,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-HC01"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-HC04-collapse",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/56",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-HC05": {
+      "title": "Add outline/tree view panel for layer → group → shape hierarchy",
+      "phase": 1,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-LY01",
+        "STORY-HC01"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-HC05-outline",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/57",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-HC06": {
+      "title": "Add global auto-layout (\"apply layout\" command)",
+      "phase": 1,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-HC01"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-HC06-global-layout",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/58",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-IE04": {
+      "title": "Add draw.io export (round-trip support)",
+      "phase": 1,
+      "agent": "solution-architect",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-IE03"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-IE04-drawio-export",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/59",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-LB01": {
+      "title": "Add shape library browser panel and basic built-in library",
+      "phase": 1,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-TX01"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-LB01-library-panel",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/60",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-LY02": {
+      "title": "Move shapes between layers from the palette and outline",
+      "phase": 1,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-LY01"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-LY02-layer-move",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/61",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-LY03": {
+      "title": "Add layer focus and solo modes",
+      "phase": 1,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 2,
+      "dependencies": [
+        "STORY-LY01"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-LY03-layer-solo",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/62",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-QA04": {
+      "title": "Overhaul editor visual design (professional UI layout and gizmo design)",
+      "phase": 1,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 8,
+      "dependencies": [
+        "STORY-TX01",
+        "STORY-LY01"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-QA04-editor-polish",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/63",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-SEC01": {
+      "title": "Defend against malicious import files (XML entity expansion, bombs)",
+      "phase": 1,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-IE03"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-SEC01-import-hardening",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/64",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-TX02": {
+      "title": "Add text alignment and position control",
+      "phase": 1,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-TX01"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-TX02-text-alignment",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/65",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-TX04": {
+      "title": "Add basic rich text formatting (bold, italic, links)",
+      "phase": 1,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-TX01"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-TX04-rich-text",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/66",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-TX05": {
+      "title": "Add auto-fit text (shrink-to-fit and grow-shape modes)",
+      "phase": 1,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 2,
+      "dependencies": [
+        "STORY-TX01"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-TX05-auto-fit",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/67",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-A11Y01": {
+      "title": "Add keyboard navigation and creation (keyboard-first editing)",
+      "phase": 2,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-GM01"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-A11Y01-keyboard-first",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/68",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-A11Y02": {
+      "title": "Add screen-reader semantics for diagram content",
+      "phase": 2,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-HC05"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-A11Y02-screen-reader",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/69",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-CN03": {
+      "title": "Add drag-to-create-target flow (drop on empty canvas creates a new node)",
+      "phase": 2,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-CN02"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-CN03-drag-create-target",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/70",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-CN04": {
+      "title": "Add orthogonal connector routing with obstacle avoidance",
+      "phase": 2,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-CN02"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-CN04-orthogonal-routing",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/71",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-CN07": {
+      "title": "Handle connectors to hidden/deleted endpoints gracefully",
+      "phase": 2,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-CN02",
+        "STORY-LY01"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-CN07-hidden-endpoints",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/72",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-COL01": {
+      "title": "Harden the document model with per-property LWW operation semantics",
+      "phase": 2,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 8,
+      "dependencies": [
+        "STORY-DM01"
+      ],
+      "status": "done",
+      "branch": "feature/STORY-COL01-lww-op-semantics",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-HC01",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/73",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-DM02": {
+      "title": "Add named style tokens/themes",
+      "phase": 2,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-DM01"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-DM02-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-DM02",
+      "pr_url": null,
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence"
+    },
+    "STORY-FIX01": {
+      "title": "Replace blocking fallback panel with an inline floating shape picker",
+      "phase": 2,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-FIX02",
+        "STORY-FIX03"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-FIX01-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-FIX01",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-FIX05": {
+      "title": "Remove ink as a primary YAML output; store shapes semantically",
+      "phase": 2,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 4,
+      "dependencies": [
+        "STORY-FIX02",
+        "STORY-FIX03"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-FIX05-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-FIX05",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-G04": {
+      "title": "Add command gestures (scribble-to-delete, lasso selection)",
+      "phase": 2,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-G03"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-G04-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-G04",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-GM02": {
+      "title": "Add rotate gizmo with snap angles",
+      "phase": 2,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-GM01"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-GM02-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-GM02",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-GM04": {
+      "title": "Add touch-friendly gizmo targets (≥44px, tap-zone mode)",
+      "phase": 2,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-GM01"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-GM04-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-GM04",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-LB02": {
+      "title": "Add image loading and use as shape fill or standalone node",
+      "phase": 2,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-LB01"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-LB02-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-LB02",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-PR01": {
+      "title": "Build profile SDK and manifest schema",
+      "phase": 2,
+      "agent": "solution-architect",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-G03"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-PR01-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-PR01",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-QA02": {
+      "title": "Add Playwright E2E tests for main user flows",
+      "phase": 2,
+      "agent": "qa-engineer",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-CN02",
+        "STORY-TX01"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-QA02-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-QA02",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-TX03": {
+      "title": "Add connector labels (mid-label, start/end labels)",
+      "phase": 2,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-TX01",
+        "STORY-CN02"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-TX03-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-TX03",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-VER01": {
+      "title": "Add named version/commit checkpoints",
+      "phase": 2,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-DM01"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-VER01-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-VER01",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-CN05": {
+      "title": "Add manual connector waypoints",
+      "phase": 3,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-CN04"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-CN05-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-CN05",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-CN06": {
+      "title": "Add connector styling palette (arrowhead, dash, color, line style)",
+      "phase": 3,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-CN02",
+        "STORY-TX03"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-CN06-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-CN06",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-COL02": {
+      "title": "Build a reference WebSocket collaboration server and sync adapter",
+      "phase": 3,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 13,
+      "dependencies": [
+        "STORY-COL01"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-COL02-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-COL02",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-COL04": {
+      "title": "Add multi-user undo (per-user inverse op stack)",
+      "phase": 3,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-COL01"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-COL04-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-COL04",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-EMB04": {
+      "title": "Add plugin/adapter registry for host configuration",
+      "phase": 3,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-12",
+        "STORY-PR01"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-EMB04-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-EMB04",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-LB03": {
+      "title": "Sanitize embedded SVG content and asset references",
+      "phase": 3,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-LB02"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-LB03-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-LB03",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-LY04": {
+      "title": "Cross-layer connector rendering and hidden-endpoint indicator",
+      "phase": 3,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-LY01",
+        "STORY-CN07"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-LY04-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-LY04",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-PR02": {
+      "title": "Implement a complete flowchart profile",
+      "phase": 3,
+      "agent": "solution-architect",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-PR01"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-PR02-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-PR02",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-PR03": {
+      "title": "Implement an architecture/AWS profile with shape library",
+      "phase": 3,
+      "agent": "solution-architect",
+      "project": "gesture-diagram",
+      "points": 8,
+      "dependencies": [
+        "STORY-PR01",
+        "STORY-LB01"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-PR03-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-PR03",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-PR04": {
+      "title": "Implement a whiteboard/sticky-note profile",
+      "phase": 3,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-PR01"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-PR04-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-PR04",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-PR05": {
+      "title": "Implement a UML class diagram profile",
+      "phase": 3,
+      "agent": "solution-architect",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-PR01"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-PR05-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-PR05",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-PR06": {
+      "title": "Add profile auto-detection and profile picker",
+      "phase": 3,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-PR01"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-PR06-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-PR06",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-VER02": {
+      "title": "Add version history panel and visual diff",
+      "phase": 3,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-VER01"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-VER02-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-VER02",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-VER03": {
+      "title": "Add per-element history and attribution (\"blame\")",
+      "phase": 3,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-VER01"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-VER03-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-VER03",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-VER04": {
+      "title": "Add restore-as-new-commit",
+      "phase": 3,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": [
+        "STORY-VER01"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-VER04-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-VER04",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-COL03": {
+      "title": "Add real-time presence (cursors, selections, who is editing)",
+      "phase": 4,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-COL02"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-COL03-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-COL03",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-COL05": {
+      "title": "Add offline op queue for disconnected editing",
+      "phase": 4,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-COL02"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-COL05-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-COL05",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    },
+    "STORY-QA03": {
+      "title": "Add visual regression test suite",
+      "phase": 4,
+      "agent": "qa-engineer",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": [
+        "STORY-G01",
+        "STORY-CN06"
+      ],
+      "status": "partial",
+      "branch": "feature/STORY-QA03-backlog",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-QA03",
+      "pr_url": null,
+      "gates": {
+        "format": "pending",
+        "lint": "pending",
+        "typecheck": "pending",
+        "test": "pending",
+        "build": "pending"
+      },
+      "retry_count": 0,
+      "error_summary": "missing_pr_evidence,missing_required_gate_evidence"
+    }
+  },
+  "phase_transitions": [],
+  "amendments": [],
+  "current_story": "STORY-DM02"
+}

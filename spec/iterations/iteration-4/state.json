@@ -1,0 +1,176 @@
+{
+  "iteration": 4,
+  "goal": "Interoperability, embedding, and release hardening",
+  "status": "done",
+  "current_phase": 3,
+  "stories": {
+    "STORY-02": {
+      "title": "Support large-diagram performance with viewport culling and layout-aware rendering",
+      "phase": 1,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": ["STORY-01"],
+      "status": "done",
+      "branch": "feature/STORY-02-viewport-culling",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-02",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/13",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-10": {
+      "title": "Import draw.io and Mermaid-compatible diagrams",
+      "phase": 1,
+      "agent": "solution-architect",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": ["STORY-08"],
+      "status": "done",
+      "branch": "feature/STORY-10-import-adapters",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-10",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/14",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-11": {
+      "title": "Export to SVG and PNG with explicit fidelity reporting",
+      "phase": 1,
+      "agent": "solution-architect",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": ["STORY-08"],
+      "status": "done",
+      "branch": "feature/STORY-11-svg-png-export",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-11",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/15",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-12": {
+      "title": "Expose a web component and React wrapper for host embedding",
+      "phase": 2,
+      "agent": "react-frontend-developer",
+      "project": "gesture-diagram",
+      "points": 5,
+      "dependencies": ["STORY-08", "STORY-09"],
+      "status": "done",
+      "branch": "feature/STORY-12-embedding-api",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-12",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/16",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-14": {
+      "title": "Add richer profile support for architecture-specific libraries",
+      "phase": 2,
+      "agent": "solution-architect",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": ["STORY-05"],
+      "status": "done",
+      "branch": "feature/STORY-14-profile-registry",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-14",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/17",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-15": {
+      "title": "Prepare for collaboration adapters and future server-backed document sync",
+      "phase": 2,
+      "agent": "tech-lead",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": ["STORY-08"],
+      "status": "done",
+      "branch": "feature/STORY-15-collaboration-boundaries",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-15",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/18",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    },
+    "STORY-13": {
+      "title": "Deliver a stable demo and smoke test suite for the editor",
+      "phase": 3,
+      "agent": "qa-engineer",
+      "project": "gesture-diagram",
+      "points": 3,
+      "dependencies": ["STORY-03", "STORY-08", "STORY-12"],
+      "status": "done",
+      "branch": "feature/STORY-13-smoke-suite",
+      "worktree": "solutions/worktrees/gesture-diagram/STORY-13",
+      "pr_url": "https://github.com/engilyin/gesture-diagram/pull/19",
+      "gates": {
+        "format": "pass",
+        "lint": "pass",
+        "typecheck": "pass",
+        "test": "pass",
+        "build": "pass"
+      },
+      "retry_count": 0,
+      "error_summary": null
+    }
+  },
+  "phase_transitions": [
+    {
+      "phase": 1,
+      "status": "done",
+      "stories": ["STORY-02", "STORY-10", "STORY-11"],
+      "notes": "Merged PRs #13, #14, #15"
+    },
+    {
+      "phase": 2,
+      "status": "done",
+      "stories": ["STORY-12", "STORY-14", "STORY-15"],
+      "notes": "Merged PRs #16, #17, #18"
+    },
+    {
+      "phase": 3,
+      "status": "done",
+      "stories": ["STORY-13"],
+      "notes": "Merged PR #19"
+    }
+  ],
+  "amendments": []
+}
