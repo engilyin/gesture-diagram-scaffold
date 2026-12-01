@@ -1,11 +1,11 @@
 ---
 spec_id: SPEC-003
 title: "Gesture Diagram — Product Backlog"
-version: "2.1.0"
+version: "2.2.0"
 status: active
 type: business
 created: 2026-10-29
-updated: 2026-10-30
+updated: 2026-11-30
 authors:
   - Business Analyst Agent
   - Scrum Master Agent
@@ -22,25 +22,27 @@ related_specs:
 
 ## Grooming Metadata
 
-- **Last Groomed:** 2026-10-30 (v2.1 — added P0 fix stories from user feedback; see `user-feedback-amendment-001.md`)
+- **Last Groomed:** 2026-11-30 (v2.2 — added Phase 0.5 Quality Foundation stories from second user feedback round; rendering flicker, pie menu, pluggable shape architecture, design system, rebuilt recognizer, style system, library pack loader)
 - **Estimated Velocity:** 12–15 points/iteration
-- **Forecasted Scope:** P0 bug-fix iteration first; Phase 1 critical gaps: ~3 iterations; Phase 2 structure: ~3 iterations; Phase 3 intelligence: ~2 iterations; Phase 4 platform: ~2 iterations
+- **Forecasted Scope:** Phase 0.5 quality foundation: ~2 iterations (must do before Phase 1 is meaningful); Phase 1 critical gaps: ~3 iterations; Phase 2 structure: ~3 iterations; Phase 3 intelligence: ~2 iterations; Phase 4 platform: ~2 iterations
 
-## Backlog Summary (v2.1)
+## Backlog Summary (v2.2)
 
-Stories STORY-01 through STORY-15 are **done** (Iterations 1–4).
-Stories STORY-FIX01–05 are **P0 UX regressions** from user feedback (must do next).
-Stories STORY-C* onwards are **remaining product scope**.
+Stories STORY-01 through STORY-15 are **done** (Iterations 1–4; skeleton/proof-of-concept level only — see `gap-assessment.md`).
+Stories STORY-FIX01–05 are **P0 UX regressions** from first user feedback (done in a remediation iteration).
+Stories STORY-NEW01–08 are **Phase 0.5 quality & architecture** stories from second user feedback — these are the _next_ iteration priority.
+Stories STORY-C* onwards are remaining product scope.
 
 | Priority tier | Count | Points |
 |---|---|---|
 | Shipped (STORY-01–15) | 15 | 61 |
-| **P0 UX fixes (FIX01–05)** | **5** | **~22** |
+| P0 UX fixes (FIX01–05) | 5 | ~22 |
+| **Phase 0.5 Quality Foundation (NEW01–08)** | **8** | **~60** | **In Iteration 6** |
 | Phase 1 critical gaps | 17 | 72 |
 | Phase 2 structure | 18 | 74 |
 | Phase 3 intelligence | 13 | 57 |
 | Phase 4 platform | 16 | 66 |
-| **Total remaining** | **69** | **~291** |
+| **Total remaining** | **77** | **~351** |
 
 ---
 
@@ -199,10 +201,293 @@ Stories STORY-C* onwards are **remaining product scope**.
 
 ---
 
+# Phase 0.5 — Foundation Quality & Architecture (v2.2 User Feedback)
+
+> These stories address root-cause quality and architectural problems identified in the second user review. They must be completed **before** Phase 1 stories are meaningful, because Phase 1 work built on a flicker-prone renderer, hardcoded shape types, and a flat-button palette will only reproduce the same problems.
+>
+> User feedback summary: *"The quality of the drawing is bad. It blinks, does not work even what it should work. The design is poor. The context window should look as a nicely designed professional context menu, maybe like a pie menu. Gestures should really work. There should be true pluggable architecture and ability to add more shape libs. Shapes should be easy to change. Styling should be easy."*
+
+---
+
+## STORY-NEW01: Implement radial (pie) context menu for shape quick actions
+
+**As a** diagram author,
+**I want** a radial/pie menu to appear near my cursor when I place or select a shape,
+**So that** I can access the most relevant actions instantly in a natural, professional gesture-compatible interface.
+
+| Field | Value |
+|---|---|
+| Story Points | 8 |
+| Priority | **must-have** |
+| Assigned Agent | react-frontend-developer |
+| Type | ux / feature |
+| Dependencies | STORY-FIX01 |
+| Status | in-iteration-6 |
+
+**Acceptance Criteria:**
+
+**SC-1:** When a shape is placed or selected, a pie menu opens near the shape with 6–8 primary action segments arranged in a circle. It never appears in a sidebar — always adjacent to the interaction point.
+
+**SC-2:** Each segment contains an icon and a short label (shown on hover). Segments are evenly distributed around the circle and sized for legibility.
+
+**SC-3:** The pie menu opens with a smooth radial-expand animation (120–180ms) and closes with a matching collapse. No jarring instant-appear/disappear.
+
+**SC-4:** Hovering a segment highlights it with a color fill and shows a tooltip with the full action description.
+
+**SC-5:** Clicking a segment performs the action and closes the menu. Pressing Escape closes without any action.
+
+**SC-6:** On touch, the pie menu opens at the touch point with each segment at least 44×44px. Long-press on empty canvas also opens the pie menu for "create shape" actions.
+
+**SC-7:** Secondary/less-common actions are grouped in a "More…" segment that expands to a small radial submenu or a compact linear list.
+
+**SC-8:** Pie menu segments and colors are defined by a configuration object (not hardcoded JSX) so profiles can supply their own segment sets.
+
+**SC-9:** The old flat-button toolbar palette is fully replaced. No mix of old and new styles remains.
+
+---
+
+## STORY-NEW02: Eliminate rendering flicker and establish a stable layered render pipeline
+
+**As a** diagram author,
+**I want** the canvas to never flicker, flash, or stutter while drawing, panning, zooming, or selecting,
+**So that** the editor feels solid and professional rather than fragile.
+
+| Field | Value |
+|---|---|
+| Story Points | 8 |
+| Priority | **must-have** |
+| Assigned Agent | tech-lead |
+| Type | technical |
+| Dependencies | STORY-02 |
+| Status | in-iteration-6 |
+
+**Acceptance Criteria:**
+
+**SC-1:** Drawing a stroke on the canvas produces no visible flicker or partial shape flash at any point from stroke start to committed placement.
+
+**SC-2:** Panning and zooming at 5k elements maintains ≥60 fps on a mid-range laptop with no white flash, gray flash, or partial-render artifact visible.
+
+**SC-3:** The render loop is driven exclusively by `requestAnimationFrame`. No synchronous DOM reads that cause forced layout reflow exist in the hot path.
+
+**SC-4:** The canvas uses a strict layered architecture with independent redraw budgets:
+  - Layer 0: static grid/background (redraws only on zoom or theme change)
+  - Layer 1: shape geometry (Canvas 2D, redraws on model changes)
+  - Layer 2: selection and gizmo overlays (SVG/DOM, redraws on selection change)
+  - Layer 3: active stroke ink (Canvas 2D, redraws on every pointer event)
+
+**SC-5:** The stroke input pipeline debounces recognition, but the raw ink layer is always rendered at pointer-event rate (no recognition delay visible to the eye).
+
+**SC-6:** A `--debug-fps` mode overlays a live FPS counter. A `--debug-dirty` mode shades each dirty region per frame in a translucent color.
+
+**SC-7:** A Playwright test verifies that a 300-stroke/15-shape creation workflow produces no measurable frame time above 32ms (p95).
+
+---
+
+## STORY-NEW03: Define and implement pluggable shape definition architecture
+
+**As a** developer or shape library author,
+**I want** shapes to be fully self-contained plugins with a typed contract,
+**So that** new shape types can be added, removed, or extended without modifying any core editor code.
+
+| Field | Value |
+|---|---|
+| Story Points | 8 |
+| Priority | **must-have** |
+| Assigned Agent | tech-lead |
+| Type | technical / architecture |
+| Dependencies | STORY-DM01 |
+| Status | in-iteration-6 |
+
+**Acceptance Criteria:**
+
+**SC-1:** A `ShapeDefinition` interface is published from `@gesture-diagram/core`. It declares: `id: string`, `displayName: string`, `category: string`, `renderGeometry(params, style): RenderPath | SVGPath`, `defaultPorts: Port[]`, `defaultStyle: Style`, `paramSchema: JSONSchema`, `gestureTemplates: Point[][]`, `textArea: Rect | null`.
+
+**SC-2:** Every built-in shape (rect, rounded-rect, ellipse, circle, diamond, triangle, cylinder, actor, hexagon, cloud, text, note, arrow) is implemented as a `ShapeDefinition` object in a `basic-shapes` pack. Zero shape logic lives in switch/if-chains in the renderer or recognizer.
+
+**SC-3:** A `ShapeRegistry` singleton accepts `ShapeDefinition` objects via `register(def)` and `registerPack(pack)`. Registering a shape makes it immediately available for placement, recognition, and serialization.
+
+**SC-4:** Removing a shape type from the registry degrades gracefully: existing document nodes of that type render with a dashed-border fallback rectangle and a "⚠ Unknown shape type" label — no crash, no silent data loss.
+
+**SC-5:** A shape pack (a collection of `ShapeDefinition` objects) is a plain TypeScript/JavaScript object or JSON file. It can be published as an npm package or loaded from a URL.
+
+**SC-6:** The YAML document stores shapes by their definition `id` (e.g. `kind: "basic/rect"`, `kind: "flowchart/decision"`). The registry resolves the definition at render time; unknown kinds use the fallback.
+
+**SC-7:** The existing hardcoded shape types (`rect`, `ellipse`, `diamond`, `text`, `ink`) are migrated to the new `ShapeDefinition` model. The YAML schema version is bumped; a migration function upgrades old documents.
+
+---
+
+## STORY-NEW04: Build shape library pack loader (runtime-loadable shape packs)
+
+**As a** diagram author or host developer,
+**I want** to load additional shape library packs at runtime from a URL, file, or import,
+**So that** the editor can be extended with domain-specific shapes (AWS, UML, C4, Kubernetes) without rebuilding the tool.
+
+| Field | Value |
+|---|---|
+| Story Points | 5 |
+| Priority | **must-have** |
+| Assigned Agent | tech-lead |
+| Type | feature |
+| Dependencies | STORY-NEW03 |
+| Status | in-iteration-6 |
+
+**Acceptance Criteria:**
+
+**SC-1:** A `loadShapePack(urlOrManifest: string | ShapePackManifest): Promise<void>` API accepts a URL to a pack manifest or an inline manifest object and registers all included shape definitions.
+
+**SC-2:** The library panel (STORY-NEW08) reflects newly loaded packs immediately, without a page reload.
+
+**SC-3:** A `ShapePackManifest` declares: `name`, `version`, `license`, `author`, `shapes: ShapeDefinition[]`.
+
+**SC-4:** Two built-in packs ship with the core: `basic` (rect, rounded-rect, ellipse, diamond, triangle, cylinder, actor, hexagon, cloud) and `flowchart` (process, decision, terminator, data, document, delay). Both are lazy-loaded.
+
+**SC-5:** Pack loading validates the manifest against the `ShapePackManifest` schema before registration; malformed or oversized payloads are rejected with a descriptive error.
+
+**SC-6:** The host embedding API exposes `config.shapePacks: string[]` to declare packs to auto-load on initialization.
+
+**SC-7:** A pack-loading sample in the demo app demonstrates loading a third-party pack from a URL.
+
+---
+
+## STORY-NEW05: Establish a professional design system and overhaul the editor chrome
+
+**As a** diagram author,
+**I want** the editor to look and behave like a professional diagramming tool — not a demo page or a proof-of-concept,
+**So that** I trust it with real work and can show it to colleagues without embarrassment.
+
+| Field | Value |
+|---|---|
+| Story Points | 13 |
+| Priority | **must-have** |
+| Assigned Agent | react-frontend-developer |
+| Type | ux / design |
+| Dependencies | STORY-NEW01, STORY-LY01 |
+| Status | in-iteration-6 |
+
+**Acceptance Criteria:**
+
+**SC-1:** A design token file (`tokens.ts` or `tokens.css`) defines the full visual vocabulary: 5 neutral tones + 5 accent tones with light/dark variants, a 4-step typographic scale, an 8px spacing grid, a 4-step border-radius scale, 3 shadow levels, and a z-index register.
+
+**SC-2:** Every UI component (panel, toolbar, button, gizmo) consumes design tokens exclusively — no hardcoded hex colors, pixel values, or font sizes exist in component styles.
+
+**SC-3:** The editor uses a strict three-panel layout: left sidebar (layer panel + shape library), center canvas (fills remaining space), right inspector (properties of the current selection). Panel widths are user-resizable and remember their last size in localStorage.
+
+**SC-4:** The top toolbar is minimal and contains exactly: logo/brand mark, undo/redo with keyboard-shortcut tooltip, zoom level control, fit-to-content, export, profile selector, and a help icon. All canvas operations live in the pie menu or inspector — not the toolbar.
+
+**SC-5:** Gizmos (resize handles, rotate handle, connection ports, corner radius handles) use a consistent, polished design: 10px circles or squares with a 2px white outline, colored fill on hover, and a soft drop-shadow. No mix of native browser controls, ad-hoc `<div>` elements, or inconsistent sizes.
+
+**SC-6:** The canvas background is a subtle dot grid that scales with zoom; grid colors use design tokens and adapt to light/dark theme.
+
+**SC-7:** Shape rendering uses the same design tokens for default styles: neutral fill, accent stroke, consistent font size and weight. First-time shapes look clean without the user needing to restyle them.
+
+**SC-8:** Dark mode is supported: toggling `data-theme="dark"` on the editor root switches the full editor chrome and canvas tokens without a reload.
+
+**SC-9:** The editor passes visual regression snapshots (from STORY-QA03) so future changes are measured against this baseline.
+
+---
+
+## STORY-NEW06: Rebuild gesture recognizer with a $1/$N algorithm and 10-shape vocabulary
+
+**As a** diagram author,
+**I want** drawing any recognizable shape to reliably produce the correct clean diagram element,
+**So that** the sketch-first workflow actually works as the product's core differentiator promises.
+
+| Field | Value |
+|---|---|
+| Story Points | 8 |
+| Priority | **must-have** |
+| Assigned Agent | tech-lead |
+| Type | technical / feature |
+| Dependencies | STORY-NEW03, STORY-G02 |
+| Status | in-iteration-6 |
+
+**Acceptance Criteria:**
+
+**SC-1:** The gesture recognizer is implemented using the `$1` unistroke recognizer (or `$N` for multi-stroke shapes) with Protractor scoring, running fully client-side. No network round trips for recognition.
+
+**SC-2:** The recognizer is published as an isolated module with the interface `recognize(points: Point[], context: RecognizeContext): Candidate[]` where `Candidate = { kind: string, confidence: number, boundingBox: Rect }`. The editor core calls this interface; the recognizer has zero dependency on React, the canvas, or the document model.
+
+**SC-3:** The recognized vocabulary covers at minimum 10 shape types: rectangle, rounded rectangle, ellipse/circle, diamond, triangle (upward and downward), line/arrow, cylinder, actor (stick figure), cloud, text scribble (horizontal zig-zag → text box).
+
+**SC-4:** Each `ShapeDefinition` (from STORY-NEW03) may declare `gestureTemplates: Point[][]` — a list of normalized reference strokes for that shape type. The recognizer uses these templates rather than a separate hard-coded template file.
+
+**SC-5:** Recognition of a 300-point stroke completes in ≤15ms p95 on mid-range hardware.
+
+**SC-6:** Top-1 accuracy on the project gesture corpus is ≥92% for the 10-shape vocabulary (target ≥95% at corpus maturity with ≥50 samples per shape type).
+
+**SC-7:** While the user is drawing, a ghost preview of the current top-candidate shape updates in real time on every pointer event (delegated to the render pipeline in STORY-NEW02).
+
+**SC-8:** The recognizer exposes a `addTemplate(kind, points)` API for user-trainable gestures (future STORY-GES-10); the interface is designed for extension.
+
+---
+
+## STORY-NEW07: Implement style system with theme tokens, style presets, and sticky-style inheritance
+
+**As a** diagram author,
+**I want** to change a shape's style in one or two clicks and have my choice carry forward to new shapes of the same type,
+**So that** I can build consistent, good-looking diagrams quickly without tedious per-shape configuration.
+
+| Field | Value |
+|---|---|
+| Story Points | 5 |
+| Priority | **must-have** |
+| Assigned Agent | react-frontend-developer |
+| Type | feature |
+| Dependencies | STORY-DM02, STORY-NEW05 |
+| Status | in-iteration-6 |
+
+**Acceptance Criteria:**
+
+**SC-1:** The right inspector panel (STORY-NEW05) contains a **Style** section showing: fill color (12 theme swatches + a custom color picker), stroke color, stroke width (thin/medium/thick presets + custom), opacity slider, and corner radius (rect/rounded-rect only).
+
+**SC-2:** A **Style Presets** row shows 6 curated one-click presets: Minimal (white fill, gray border), Filled (accent fill, no border), Outline (transparent fill, accent border), Shadow (white fill, soft drop shadow), Dashed (white fill, dashed stroke), Vibrant (saturated accent fill, contrasting text).
+
+**SC-3:** "Sticky style" is on by default: when a new shape of type X is created, it inherits the last applied style for type X. A small indicator in the inspector shows "Style: inherited · Reset" with a one-click reset to the shape type's default.
+
+**SC-4:** Style changes are applied as a single op via the operations model (STORY-DM01). They are undoable and reflected in the YAML model immediately.
+
+**SC-5:** Style changes apply within one frame — no visible lag at 60fps.
+
+**SC-6:** The style values in the YAML document reference named theme tokens where applicable (e.g. `fill: "@accent-100"`) so a theme change updates all shapes that use the token.
+
+---
+
+## STORY-NEW08: Implement accessible shape library panel with search and drag-to-place
+
+**As a** diagram author,
+**I want** a sidebar panel showing all available shapes in searchable categories, with drag-to-place and click-to-place support,
+**So that** I can quickly find and place any shape from any registered library without memorizing gestures or hunting through menus.
+
+| Field | Value |
+|---|---|
+| Story Points | 5 |
+| Priority | **must-have** |
+| Assigned Agent | react-frontend-developer |
+| Type | feature |
+| Dependencies | STORY-NEW04, STORY-LB01 |
+| Status | in-iteration-6 |
+
+**Acceptance Criteria:**
+
+**SC-1:** The left sidebar (STORY-NEW05) contains a "Shapes" tab showing all loaded shape packs as collapsible category groups. Each shape is rendered as a small SVG preview using `ShapeDefinition.renderGeometry` — no separate icon assets.
+
+**SC-2:** A search field at the top of the tab filters shapes across all packs in real time by `displayName` and `category`.
+
+**SC-3:** Clicking a shape in the panel places it at the center of the viewport; dragging from the panel to the canvas places it at the drop position, snapped to grid.
+
+**SC-4:** When a shape pack is loaded or unloaded at runtime (STORY-NEW04), the panel updates instantly without a full component remount.
+
+**SC-5:** Keyboard users can focus the search field, navigate the shape grid with arrow keys, and press Enter to place the focused shape.
+
+**SC-6:** Each shape entry shows its display name on hover and a category tag. The panel handles 300+ shapes without performance degradation (virtualized list).
+
+---
+
 ## Epic Summary (full scope)
 
 | Epic | Spec ref | Remaining stories |
 |---|---|---|
+| **EPIC-00: Phase 0.5 Quality Foundation** | **NEW01–NEW08** | **8 stories — do next (pending)** |
 | EPIC-01: Canvas and viewport | E1/FR-CAN | C01–C07 |
 | EPIC-02: Gesture recognition | E2/FR-GES | G01–G06 |
 | EPIC-03: Contextual palette and context engine | E3/FR-PAL,FR-CTX | P01–P05 |
@@ -2379,6 +2664,29 @@ These stories fill the most glaring Phase 1 gaps identified in `gap-assessment.m
 5. `STORY-GM01` (hover zones) → `STORY-GM02` (rotate) → `STORY-GM04` (touch)
 6. `STORY-QA04` (visual design overhaul) — should run in parallel with the above
 
+### Phase 0.5 Quality Foundation critical path (NEW stories — do this first)
+
+These eight new stories form a dependency cluster that underpins everything else. The order within Phase 0.5:
+
+1. `STORY-NEW03` (shape definition architecture) — foundational; NEW04, NEW06, NEW08 all depend on it
+2. `STORY-NEW02` (render pipeline) — foundational; NEW06's ghost preview and NEW01's pie menu animation both depend on it
+3. `STORY-NEW04` (shape pack loader) → `STORY-NEW08` (library panel)
+4. `STORY-NEW06` (rebuilt recognizer) — requires NEW03 to source gesture templates from ShapeDefinition
+5. `STORY-NEW05` (design system) → `STORY-NEW01` (pie menu) → `STORY-NEW07` (style system)
+
+Recommended parallelism:
+- Iteration A: NEW03 + NEW02 (architecture + rendering — same engineer pair)
+- Iteration B: NEW04 + NEW06 + NEW05 (packs + recognizer + design system bootstrap)
+- Iteration C: NEW01 + NEW07 + NEW08 (pie menu + styles + library panel)
+
+### Phase 1 prerequisites (unchanged, now after Phase 0.5)
+
+1. `STORY-C01` (undo/redo) → all story groups depend on undoability
+2. `STORY-TX01` (inline text) → connectors, labels, profiles
+3. `STORY-CN01` (ports) → `STORY-CN02` (connect) → `STORY-CN03` (drag-to-create)
+4. `STORY-G01` (shape set) → `STORY-G02` (ghost preview) → `STORY-G03` (routing)
+5. `STORY-GM01` (hover zones) → `STORY-GM02` (rotate) → `STORY-GM04` (touch)
+
 ### Phase 2 prerequisites
 
 - `STORY-LY01` (layers) → `STORY-LY02` → `STORY-HC01` (containers) → `STORY-HC05` (outline)
@@ -2391,7 +2699,7 @@ These stories fill the most glaring Phase 1 gaps identified in `gap-assessment.m
 
 ## Notes
 
-- The gap analysis document (`spec/business/gap-assessment.md`) explains why v2.0 is substantially larger than v1.0.
-- STORY-01 through STORY-15 are **done** (shipped in Iterations 1–4) and represent the initial scaffolding.
-- The most critical next iteration must focus on **STORY-C01, STORY-TX01, STORY-CN01/CN02/CN03** — without text and real connectors the editor cannot be demonstrated as a diagram tool.
-- STORY-QA04 (visual design) should accompany the next iteration to make demos credible.
+- The gap analysis (`spec/business/gap-assessment.md`) establishes that Iterations 1–4 delivered ~25% of Phase 1 MVP requirements. STORY-01–15 are done at skeleton/stub level.
+- **v2.2 update (2026-11-30):** STORY-NEW01–08 (Phase 0.5 Quality Foundation) were added based on second user feedback review. These address: rendering flicker, hardcoded shape architecture, flat-button palette design, missing professional design system, shallow gesture recognizer, and no style system. These 8 stories must be completed before Phase 1 work is re-attempted.
+- The Phase 1 stories (C01–C06, G01–G06, TX01–TX05, CN01–CN07, GM01–GM06) remain valid but should be re-implemented on top of the Phase 0.5 architecture (ShapeDefinition, stable render pipeline, design tokens).
+- STORY-QA04 (visual design overhaul, originally a Phase 1 story) is **superseded by STORY-NEW05**, which is more comprehensive and architecturally grounded. QA04 can be closed once NEW05 is accepted.
